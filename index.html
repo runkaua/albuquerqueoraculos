@@ -620,7 +620,7 @@
       <div class="cabeca">
         <div class="ornamento"><span>✦ ✦ ✦</span></div>
         <h2>Métodos <em>com valores</em></h2>
-        <p>Tiragens prontas para as perguntas que mais aparecem na mesa, no baralho cigano ou no baralho de Exu — à sua escolha, com búzios e dados inclusos.</p>
+        <p>Tiragens prontas para as perguntas que mais aparecem na mesa, no baralho cigano ou no baralho de Exu — à sua escolha, com búzios e dados inclusos. Toque em <strong>Agendar</strong> e o WhatsApp já abre com a mensagem pronta, com o método que você escolheu.</p>
       </div>
 
       <div class="metodos">
@@ -629,7 +629,7 @@
           <h3>Mapa geral do que fazer e o que não fazer no ano de 2027</h3>
           <div class="metodo-rodape">
             <span class="preco-num">R$ 17,00</span>
-            <a class="agendar-link" data-wa-dinamico href="#" target="_blank" rel="noopener">Agendar ↗</a>
+            <a class="agendar-link" data-metodo="Mapa geral do que fazer e o que não fazer no ano de 2027" href="https://wa.me/5561995671422?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta%20sobre%20este%20m%C3%A9todo%3A%20Mapa%20geral%20do%20que%20fazer%20e%20o%20que%20n%C3%A3o%20fazer%20no%20ano%20de%202027" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp: Mapa geral do que fazer e o que não fazer no ano de 2027">Agendar ↗</a>
           </div>
         </article>
 
@@ -638,7 +638,7 @@
           <h3>Quais os sentimentos, intenções e futuro da relação na qual estou agora?</h3>
           <div class="metodo-rodape">
             <span class="preco-num">R$ 31,00</span>
-            <a class="agendar-link" data-wa-dinamico href="#" target="_blank" rel="noopener">Agendar ↗</a>
+            <a class="agendar-link" data-metodo="Quais os sentimentos, intenções e futuro da relação na qual estou agora?" href="https://wa.me/5561995671422?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta%20sobre%20este%20m%C3%A9todo%3A%20Quais%20os%20sentimentos%2C%20inten%C3%A7%C3%B5es%20e%20futuro%20da%20rela%C3%A7%C3%A3o%20na%20qual%20estou%20agora%3F" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp: Quais os sentimentos, intenções e futuro da relação na qual estou agora?">Agendar ↗</a>
           </div>
         </article>
 
@@ -647,7 +647,7 @@
           <h3>O que anda atrapalhando minha vida espiritual?</h3>
           <div class="metodo-rodape">
             <span class="preco-num">R$ 21,00</span>
-            <a class="agendar-link" data-wa-dinamico href="#" target="_blank" rel="noopener">Agendar ↗</a>
+            <a class="agendar-link" data-metodo="O que anda atrapalhando minha vida espiritual?" href="https://wa.me/5561995671422?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta%20sobre%20este%20m%C3%A9todo%3A%20O%20que%20anda%20atrapalhando%20minha%20vida%20espiritual%3F" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp: O que anda atrapalhando minha vida espiritual?">Agendar ↗</a>
           </div>
         </article>
 
@@ -656,7 +656,7 @@
           <h3>O que posso fazer para melhorar na minha vida financeira?</h3>
           <div class="metodo-rodape">
             <span class="preco-num">R$ 27,00</span>
-            <a class="agendar-link" data-wa-dinamico href="#" target="_blank" rel="noopener">Agendar ↗</a>
+            <a class="agendar-link" data-metodo="O que posso fazer para melhorar na minha vida financeira?" href="https://wa.me/5561995671422?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta%20sobre%20este%20m%C3%A9todo%3A%20O%20que%20posso%20fazer%20para%20melhorar%20na%20minha%20vida%20financeira%3F" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp: O que posso fazer para melhorar na minha vida financeira?">Agendar ↗</a>
           </div>
         </article>
       </div>
@@ -918,10 +918,13 @@
 
 <script>
   var WHATSAPP = "5561995671422";
-  /* A mensagem do WhatsApp é somente esta frase — sem listar escolhas.
-     O guia visual da página serve apenas para a pessoa decidir antes de chamar. */
+  function linkWhatsApp(mensagem){
+    return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+  }
+  /* Botões gerais abrem só com esta frase. Já o Agendar de cada método
+     abre com a mensagem pronta citando o método escolhido (data-metodo). */
   var MENSAGEM = "Olá, quero agendar uma consulta.";
-  var LINK_WHATSAPP = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
+  var LINK_WHATSAPP = linkWhatsApp(MENSAGEM);
 
   var escolha = { consulta: "Baralho Cigano", tema: "Relacionamento", formato: "Objetiva" };
   var escolheu = false;
@@ -935,9 +938,14 @@
     previa.textContent = "“" + MENSAGEM + "”";
     enviar.href = LINK_WHATSAPP;
 
-    /* Todos os botões de WhatsApp da página abrem só com essa frase */
+    /* Botões gerais de WhatsApp abrem só com a frase genérica */
     document.querySelectorAll("[data-wa-dinamico], [data-oraculo]").forEach(function(el){
       el.href = LINK_WHATSAPP;
+    });
+
+    /* Agendar de cada método: mensagem pronta com o método clicado */
+    document.querySelectorAll("[data-metodo]").forEach(function(el){
+      el.href = linkWhatsApp("Olá, quero agendar uma consulta sobre este método: " + el.getAttribute("data-metodo"));
     });
 
     /* Resumo visual na chamada final: só guia de escolha, não vai na mensagem */
